@@ -4,11 +4,11 @@ using OnlineMuhasebeServer.Application.Services.AppServices;
 
 namespace OnlineMuhasebeServer.Application.Features.CompanyFeatures.Commands.CreateCompany
 {
-	public sealed class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, CreateCompanyCommandResponse>
+	public sealed class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, CreateCompanyCommandResponse>
 	{
 		private readonly ICompanyService _companyService;
 
-		public CreateCompanyHandler(ICompanyService companyService)
+		public CreateCompanyCommandHandler(ICompanyService companyService)
 		{
 			_companyService = companyService;
 		}

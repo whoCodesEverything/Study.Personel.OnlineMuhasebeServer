@@ -22,7 +22,7 @@ namespace OnlineMuhasebeServer.Application.Features.AppFeatures.RoleFeatures.Com
 		public async Task<DeleteRoleCommandResponse> Handle(DeleteRoleCommand request,CancellationToken cancellation)
 		{
 			AppRole role = await _roleServices.GetById(request.Id);
-			if (role == null) throw new Exception("Role bulunamadı!");
+			if (role == null) throw new IOException("Role bulunamadı!");
 			await _roleServices.DeleteAsync(role);
 			return new();
 		}

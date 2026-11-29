@@ -1,4 +1,5 @@
 ﻿using OnlineMuhasebeServer.Application.Features.CompanyFeatures.UCAFFeatures.Commands.CreateUCAF;
+using OnlineMuhasebeServer.Domain.AppEntities.CompanyEntities;
 
 namespace OnlineMuhasebeServer.Application.Services.CompanyServices
 {
@@ -6,5 +7,6 @@ namespace OnlineMuhasebeServer.Application.Services.CompanyServices
 	{
 
 		Task CreateUcafAsync(CreateUCAFCommand request,CancellationToken cancellationToken);
+		Task<UniformChartOfAccount> GetByCode(string code);
 	}
 }

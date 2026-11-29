@@ -43,6 +43,8 @@ namespace OnlineMuhasebeServer.WepApi.Middleware
 }
 */
 
+using OnlineMuhasebeServer.Application.Exception;
+
 namespace OnlineMuhasebeServer.WepApi.Middleware
 {
 	public sealed class ExceptionMiddleware : IMiddleware
@@ -65,13 +67,24 @@ namespace OnlineMuhasebeServer.WepApi.Middleware
 			context.Response.StatusCode = StatusCodes.Status500InternalServerError;
 
 			// FluentValidation Exception kontrolü
-			if (ex is FluentValidation.ValidationException validationException)
-			{
-				context.Response.StatusCode = StatusCodes.Status400BadRequest;
-
-				return context.Response.WriteAsync(new ValidationErrorDetails
+			/*	if (ex is FluentValidation.ValidationException validationException)
 				{
-					Errors = validationException.Errors.Select(s => s.PropertyName),
+					context.Response.StatusCode = StatusCodes.Status400BadRequest;
+
+					return context.Response.WriteAsync(new ValidationErrorDetails
+					{
+						Errors = validationException.Errors.Select(s => s.PropertyName),
+						StatusCode = context.Response.StatusCode
+					}.ToString());
+				}*/
+
+			if (ex is UserLoginFailedException)
+			{
+				context.Response.StatusCode = StatusCodes.Status401Unauthorized; // veya Status400BadRequest
+
+				return context.Response.WriteAsync(new ErrorResult
+				{
+					Message = ex.Message,
 					StatusCode = context.Response.StatusCode
 				}.ToString());
 			}

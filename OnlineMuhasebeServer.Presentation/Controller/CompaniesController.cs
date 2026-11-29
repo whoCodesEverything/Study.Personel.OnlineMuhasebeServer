@@ -30,6 +30,23 @@ namespace OnlineMuhasebeServer.Presentation.Controller
 
 			return Ok(response);
 		}
-		
+
+		[HttpGet]
+		public async Task<IActionResult> CheckCancellationToken(CancellationToken cancellationToken)
+		{
+
+			try
+			{
+			await Task.Delay(1000,cancellationToken);
+			Console.WriteLine("Cancellation token çalışmadı.İşlemi tamamladım.");
+
+			}
+			catch(Exception ex) 
+			{
+				Console.WriteLine("Cancellation Token çalıştı ve işlemi iptal ettim.");
+			}
+
+			return NoContent();
+		}
 	}
 }

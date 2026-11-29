@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OnlineMuhasebeServer.Application.Abstractions;
+using OnlineMuhasebeServer.Application.Exception;
 using OnlineMuhasebeServer.Application.Messaging;
 using OnlineMuhasebeServer.Domain.AppEntities.Identity;
 
-namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.Login
+namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.Comments.Login
 {
 	public class LoginCommandHandler:ICommandHandler<LoginCommand,LoginCommandResponse>
 	{
@@ -19,7 +20,7 @@ namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.
 
 		public async Task<LoginCommandResponse> Handle(LoginCommand request, CancellationToken cancellationToken)
 		{
-			AppUser user = await _userManager.Users.Where(p=>p.Email ==request.EmailOrUserName ||p.UserName==request.EmailOrUserName).FirstOrDefaultAsync();
+			/*AppUser user = await _userManager.Users.Where(p=>p.Email ==request.EmailOrUserName ||p.UserName==request.EmailOrUserName).FirstOrDefaultAsync();
 			if (user == null) throw new Exception("kullanıcı bulunamadı!");
 			var checkUser = await _userManager.CheckPasswordAsync(user, request.Password);
 			if (!checkUser) throw new Exception("şifreniz yanlış!");
@@ -29,9 +30,28 @@ namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.
 				user.NameLastName,
 				user.Id,
 				await _jwtProvider.CreateTokenAsync(user, roles));
+			
+			return response;*/
 
-			
-			
+			AppUser user = await _userManager.Users
+			.Where(p => p.Email == request.EmailOrUserName || p.UserName == request.EmailOrUserName)
+			.FirstOrDefaultAsync();
+
+			// Güvenlik açısından kullanıcı yoksa veya şifre yanlışsa aynı mesajı dönmek en iyisidir
+			if (user == null)
+				throw new UserLoginFailedException();
+
+			var checkUser = await _userManager.CheckPasswordAsync(user, request.Password);
+			if (!checkUser)
+				throw new UserLoginFailedException();
+
+			List<string> roles = new();
+			LoginCommandResponse response = new(
+				user.Email,
+				user.NameLastName,
+				user.Id,
+				await _jwtProvider.CreateTokenAsync(user, roles));
+
 			return response;
 		}
 	}

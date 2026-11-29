@@ -1,6 +1,6 @@
 ﻿using OnlineMuhasebeServer.Application.Messaging;
 
-namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.Login
+namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.Comments.Login
 {
 	public sealed record LoginCommand(
 		string EmailOrUserName,

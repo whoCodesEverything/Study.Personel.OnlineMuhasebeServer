@@ -15,7 +15,7 @@ namespace OnlineMuhasebeServer.Application.Features.AppFeatures.RoleFeatures.Com
 		public async Task<CreateRoleCommandResponse> Handle(CreateRoleCommand request, CancellationToken cancellationToken)
 		{
 			AppRole role = await _roleServices.GetByCode(request.Code);
-			if (role != null) throw new Exception("bu rol daha önce kayıt edilmiştir");
+			if (role != null) throw new IOException("bu rol daha önce kayıt edilmiştir");
 			role = new AppRole
 			{
 				Id = Guid.NewGuid().ToString(),

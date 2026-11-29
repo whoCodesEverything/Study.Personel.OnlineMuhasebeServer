@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.Login
+namespace OnlineMuhasebeServer.Application.Features.AppFeatures.AppUserFeatures.Comments.Login
 {
 	public sealed class LoginCommandValidator:AbstractValidator<LoginCommand>
 	{

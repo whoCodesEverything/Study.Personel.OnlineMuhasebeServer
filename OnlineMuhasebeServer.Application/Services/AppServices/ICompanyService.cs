@@ -8,7 +8,7 @@ namespace OnlineMuhasebeServer.Application.Services.AppServices
 	{
 		//Task CreateCompany(CreateCompanyRequest request);
 
-		Task CreateCompany(CreateCompanyCommand request, CancellationToken cancellationToken=default);
+		Task CreateCompany(CreateCompanyCommand request, CancellationToken cancellationToken);
 		Task MigrateCompanyDatabases();
 		Task<Company?> GetCompanyByName(string name);
 

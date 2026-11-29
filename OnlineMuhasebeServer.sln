@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineMuhasebeServer.Presen
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineMuhasebeServer.WepApi", "OnlineMuhasebeServer.WepApi\OnlineMuhasebeServer.WepApi.csproj", "{7663E012-47C4-4D84-ACC8-ECADDB3C85C2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineMuhasebeServer.Test", "OnlineMuhasebeServer.Test\OnlineMuhasebeServer.Test.csproj", "{D241C5F6-6F72-4640-8A02-D049FC8AA61E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -53,6 +55,10 @@ Global
 		{7663E012-47C4-4D84-ACC8-ECADDB3C85C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7663E012-47C4-4D84-ACC8-ECADDB3C85C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7663E012-47C4-4D84-ACC8-ECADDB3C85C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D241C5F6-6F72-4640-8A02-D049FC8AA61E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D241C5F6-6F72-4640-8A02-D049FC8AA61E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D241C5F6-6F72-4640-8A02-D049FC8AA61E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D241C5F6-6F72-4640-8A02-D049FC8AA61E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -66,6 +72,7 @@ Global
 		{BDBB02E0-810C-4B14-A51B-339E206A3679} = {3C66C0AB-4E62-4457-94F3-B90FD24EFB50}
 		{0F67A576-4846-410B-87BD-29B17063429A} = {3C66C0AB-4E62-4457-94F3-B90FD24EFB50}
 		{7663E012-47C4-4D84-ACC8-ECADDB3C85C2} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{D241C5F6-6F72-4640-8A02-D049FC8AA61E} = {E65DCAC9-694F-4439-83CC-933055B048D3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E7C75166-DDCD-4B49-8DD9-87333D1ADAA7}

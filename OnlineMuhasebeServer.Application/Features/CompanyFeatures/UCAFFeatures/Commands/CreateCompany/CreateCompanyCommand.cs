@@ -2,7 +2,7 @@
 
 namespace OnlineMuhasebeServer.Application.Features.CompanyFeatures.UCAFFeatures.Commands.CreateCompany
 {
-	public sealed class CreateCompanyRequest:IRequest<CreateCompanyResponse>
+	public sealed class CreateCompanyCommand:IRequest<CreateCompanyCommandResponse>
 	{
 		public string Name { get; set; }
 		public string ServerName { get; set; }
