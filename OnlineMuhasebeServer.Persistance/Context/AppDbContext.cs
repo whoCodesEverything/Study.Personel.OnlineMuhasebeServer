@@ -17,6 +17,8 @@ namespace OnlineMuhasebeServer.Persistance.Context
 		}
 
 		public DbSet<Company> Companies { get; set; }
+		public DbSet<MainRole> MainRoles { get; set; }
+		public DbSet<MainRoleAndRoleRelationship> MainRoleAndRoleRelationships { get; set; }
 		public DbSet<UserAndCompanyRelationship> UserAndCompanyRelationships { get; set; }
 
 		public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -39,32 +41,56 @@ namespace OnlineMuhasebeServer.Persistance.Context
 			return base.SaveChangesAsync(cancellationToken);
 		}
 
+		//protected override void OnModelCreating(ModelBuilder builder)
+		//{
+		//	builder.Ignore<IdentityUserLogin<string>>();
+		//	builder.Ignore<IdentityUserRole<string>>();
+		//	builder.Ignore<IdentityUserClaim<string>>(); 
+		//	builder.Ignore<IdentityUserToken<string>>();
+		//	builder.Ignore<IdentityRoleClaim<string>>();
+		//}
+
+
 		protected override void OnModelCreating(ModelBuilder builder)
 		{
+			base.OnModelCreating(builder);
+
 			builder.Ignore<IdentityUserLogin<string>>();
 			builder.Ignore<IdentityUserRole<string>>();
-			builder.Ignore<IdentityUserClaim<string>>(); 
+			builder.Ignore<IdentityUserClaim<string>>();
 			builder.Ignore<IdentityUserToken<string>>();
 			builder.Ignore<IdentityRoleClaim<string>>();
+
+			builder.Entity<MainRoleAndRoleRelationship>()
+				.HasOne<Company>()
+				.WithMany()
+				.HasForeignKey("CompanyId")
+				.OnDelete(DeleteBehavior.Restrict);
+
+			builder.Entity<MainRoleAndRoleRelationship>()
+				.HasOne(x => x.MainRole)
+				.WithMany()
+				.HasForeignKey(x => x.MainRoleId)
+				.OnDelete(DeleteBehavior.Restrict);
 		}
-	}
 
-	// Factory sınıfı AppDbContext'in DIŞINA taşındı ve parametresiz constructor eklendi
-	public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
-	{
-		public AppDbContextFactory()
+		// Factory sınıfı AppDbContext'in DIŞINA taşındı ve parametresiz constructor eklendi
+		public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
 		{
-		}
+			public AppDbContextFactory()
+			{
+			}
 
-		public AppDbContext CreateDbContext(string[] args)
-		{
-			var optionsBuilder = new DbContextOptionsBuilder();
+			public AppDbContext CreateDbContext(string[] args)
+			{
+				var optionsBuilder = new DbContextOptionsBuilder();
 
-			// Bağlantı cümlenizi buraya eklemelisiniz
-			var connectionString = "Data Source=DESKTOP-VBDD1T0\\SQLEXPRESS;Initial Catalog=MuhasebeMasterDB;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
-			optionsBuilder.UseSqlServer(connectionString);
+				// Bağlantı cümlenizi buraya eklemelisiniz
+				var connectionString = "Data Source=DESKTOP-VBDD1T0\\SQLEXPRESS;Initial Catalog=MuhasebeMasterDB;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
+				optionsBuilder.UseSqlServer(connectionString);
 
-			return new AppDbContext(optionsBuilder.Options);
+				return new AppDbContext(optionsBuilder.Options);
+			}
 		}
 	}
 }
