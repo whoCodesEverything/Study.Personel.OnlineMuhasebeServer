@@ -361,3 +361,4 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd".env" 
+"OnlineMuhasebeServer.WepApi/appsettings.Development.json" 
