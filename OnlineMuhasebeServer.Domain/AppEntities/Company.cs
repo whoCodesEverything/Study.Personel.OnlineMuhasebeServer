@@ -18,5 +18,7 @@ namespace OnlineMuhasebeServer.Domain.AppEntities
 		public  string DatabaseName { get; set; }
 		public string ServerUserId { get; set; }
 		public string ServerPassword { get; set; }
+
+
 	}
 }

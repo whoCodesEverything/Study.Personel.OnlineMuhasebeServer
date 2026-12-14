@@ -5,6 +5,7 @@ using OnlineMuhasebeServer.Application.Services.CompanyServices;
 using OnlineMuhasebeServer.Domain;
 using OnlineMuhasebeServer.Domain.AppEntities.CompanyEntities;
 using OnlineMuhasebeServer.Domain.Repositories.UCAFRepositories;
+using OnlineMuhasebeServer.Domain.UnitOfWorks;
 using OnlineMuhasebeServer.Persistance.Context;
 
 namespace OnlineMuhasebeServer.Persistance.Services.CompanyServices
@@ -14,7 +15,7 @@ namespace OnlineMuhasebeServer.Persistance.Services.CompanyServices
 		private readonly IUCAFCommandRepository _commandRepository;
 		private readonly IUCAFQueryRepository _queryRepository;
 		private readonly IContextService _contextService;
-		private readonly IUnitOfWork _unitOfWork;
+		private readonly ICompanyDbUnitOfWork _unitOfWork;
 		private readonly IMapper _mapper;
 		private CompanyDbContext _context;
 
@@ -22,7 +23,7 @@ namespace OnlineMuhasebeServer.Persistance.Services.CompanyServices
 			IUCAFCommandRepository commandRepository,
 			IUCAFQueryRepository queryRepository,
 			IContextService contextService,
-			IUnitOfWork unitOfWork,
+			ICompanyDbUnitOfWork unitOfWork,
 			IMapper mapper)
 		{
 			_commandRepository = commandRepository;

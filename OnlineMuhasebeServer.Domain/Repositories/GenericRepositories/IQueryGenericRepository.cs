@@ -1,9 +1,10 @@
 ﻿using OnlineMuhasebeServer.Domain.Abstractions;
+using OnlineMuhasebeServer.Domain.Repositories.GenericRepositories.CompanyDbContext;
 using System.Linq.Expressions;
 
-namespace OnlineMuhasebeServer.Domain.Repositories
+namespace OnlineMuhasebeServer.Domain.Repositories.GenericRepositories
 {
-	public interface IQueryRepository<T> :IRepository<T> where T : Entity
+	public interface IQueryGenericRepository<T> :ICompanyDbRepository<T> where T : Entity
 	{
 		IQueryable<T> GetAll(bool isTracking=true);
 		IQueryable<T> GetWhere(Expression<Func<T,bool>> expression, bool isTracking = true);

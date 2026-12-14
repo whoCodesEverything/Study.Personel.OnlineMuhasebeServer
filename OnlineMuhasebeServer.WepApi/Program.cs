@@ -5,11 +5,13 @@ using OnlineMuhasebeServer.Application.Services.CompanyServices;
 using OnlineMuhasebeServer.Domain;
 using OnlineMuhasebeServer.Domain.AppEntities.Identity;
 using OnlineMuhasebeServer.Domain.Repositories.UCAFRepositories;
+using OnlineMuhasebeServer.Domain.UnitOfWorks;
 using OnlineMuhasebeServer.Persistance;
 using OnlineMuhasebeServer.Persistance.Context;
-using OnlineMuhasebeServer.Persistance.Repositories.UCAFRepositories;
+using OnlineMuhasebeServer.Persistance.Repositories.CompanyDbContext.UCAFRepositories;
 using OnlineMuhasebeServer.Persistance.Services.AppServices;
 using OnlineMuhasebeServer.Persistance.Services.CompanyServices;
+using OnlineMuhasebeServer.Persistance.UnitOfWorks;
 using OnlineMuhasebeServer.WepApi.Configuration;
 using OnlineMuhasebeServer.WepApi.Middleware;
 
@@ -25,7 +27,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 
 builder.Services.AddScoped<ICompanyService, CompanyService>();
-builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
+builder.Services.AddScoped<ICompanyDbUnitOfWork,CompanyDbUnitOfWork>();
 builder.Services.AddScoped<IUCAFCommandRepository, UCAFCommandRepository>();
 builder.Services.AddScoped<IUCAFQueryRepository, UCAFQueryRepository>();
 builder.Services.AddScoped<IContextService, ContextService>();

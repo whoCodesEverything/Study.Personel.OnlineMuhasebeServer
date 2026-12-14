@@ -86,7 +86,7 @@ namespace OnlineMuhasebeServer.Persistance.Context
 				var optionsBuilder = new DbContextOptionsBuilder();
 
 				// Bağlantı cümlenizi buraya eklemelisiniz
-				var connectionString = "Data Source=DESKTOP-VBDD1T0\\SQLEXPRESS;Initial Catalog=MuhasebeMasterDB;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
+				var connectionString = "Data Source=localhost;Initial Catalog=MuhasebeMasterDB;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
 				optionsBuilder.UseSqlServer(connectionString);
 
 				return new AppDbContext(optionsBuilder.Options);

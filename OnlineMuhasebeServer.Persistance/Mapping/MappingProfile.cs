@@ -12,7 +12,10 @@ namespace OnlineMuhasebeServer.Persistance.Mapping
 	{
 		public MappingProfile()
 		{
-			CreateMap<CreateCompanyCommand, Company>();
+			//CreateMap<CreateCompanyCommand, Company>();
+			CreateMap<CreateCompanyCommand, Company>()
+					.ForMember(dest => dest.ServerUserId, opt => opt.MapFrom(src => src.UserId))
+					.ForMember(dest => dest.ServerPassword, opt => opt.MapFrom(src => src.Password));
 			CreateMap<CreateCompanyCommandResponse, UniformChartOfAccount>();
 			CreateMap<CreateUCAFCommand, UniformChartOfAccount>();
 			CreateMap<CreateRoleCommand,AppRole>();

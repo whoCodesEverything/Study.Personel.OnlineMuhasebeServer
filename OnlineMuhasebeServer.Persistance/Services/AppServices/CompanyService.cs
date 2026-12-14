@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using OnlineMuhasebeServer.Application.Features.AppFeatures.CompanyFeatures.Commands.CreateCompany;
 using OnlineMuhasebeServer.Application.Services.AppServices;
 using OnlineMuhasebeServer.Domain.AppEntities;
+using OnlineMuhasebeServer.Domain.Repositories.AppDbContext.CompanyRepositories;
+using OnlineMuhasebeServer.Domain.UnitOfWorks;
 using OnlineMuhasebeServer.Persistance.Context;
 
 namespace OnlineMuhasebeServer.Persistance.Services.AppServices
@@ -10,27 +12,46 @@ namespace OnlineMuhasebeServer.Persistance.Services.AppServices
 	public sealed class CompanyService : ICompanyService
 	{
 
-		private static readonly Func<AppDbContext, string, Task<Company?>> GetCompanyByNameCompiled = EF.CompileAsyncQuery((AppDbContext context, string name) => context.Set<Company>().FirstOrDefault(p => p.Name == name));
+		//private static readonly Func<AppDbContext, string, Task<Company?>> GetCompanyByNameCompiled = EF.CompileAsyncQuery((AppDbContext context, string name) => context.Set<Company>().FirstOrDefault(p => p.Name == name));
 
-		private readonly AppDbContext _context;
+		//private readonly AppDbContext _context;
+		private readonly ICompanyCommandRepository _companyCommandRepository;
+		private readonly ICompanyQueryRepository _companyQueryRepository;
+		private readonly IAppUnitOfWork _appUnitOfWork;
 		private readonly IMapper _mapper;
-		public CompanyService(AppDbContext context, IMapper mapper)
+
+		public CompanyService(ICompanyCommandRepository companyCommandRepository, ICompanyQueryRepository companyQueryRepository, IAppUnitOfWork appUnitOfWork,IMapper mapper)
 		{
-			_context = context;
+			_companyCommandRepository = companyCommandRepository;
+			_companyQueryRepository = companyQueryRepository;
+			_appUnitOfWork = appUnitOfWork;
 			_mapper = mapper;
 		}
+
+		//public CompanyService(AppDbContext context, IMapper mapper)
+		//{
+		//	_context = context;
+		//	_mapper = mapper;
+		//}
 
 		public async Task CreateCompany(CreateCompanyCommand request, CancellationToken cancellationToken = default)
 		{
 			Company company = _mapper.Map<Company>(request);
 			company.Id = Guid.NewGuid();
-			await _context.Set<Company>().AddAsync(company, cancellationToken); // İsteğe bağlı olarak eklenebilir
-			await _context.SaveChangesAsync(cancellationToken);
+
+			company.Address ??= string.Empty;
+			company.IdentityNumber ??= string.Empty;
+			company.TaxDepartment ??= string.Empty;
+			company.Tel ??= string.Empty;
+			company.Email ??= string.Empty;
+
+			await _companyCommandRepository.AddAsync(company, cancellationToken); // İsteğe bağlı olarak eklenebilir
+			await _appUnitOfWork.SaveChangesAsync(cancellationToken);
 		}
 
 		public async Task<Company?> GetCompanyByName(string name)
 		{
-			return await GetCompanyByNameCompiled(_context, name);
+			return await _companyQueryRepository.GetFirstByExpression(p=>p.Name==name);
 		}
 
 		//public async Task MigrateCompanyDatabases()
@@ -48,7 +69,7 @@ namespace OnlineMuhasebeServer.Persistance.Services.AppServices
 
 		public async Task MigrateCompanyDatabases()
 		{
-			var companies = await _context.Set<Company>().ToListAsync();
+			var companies = await _companyQueryRepository.GetAll().ToListAsync();
 
 			foreach (var company in companies)
 			{
